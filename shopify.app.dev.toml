@@ -1,0 +1,36 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "3161c04a2d1ad4d5dd8a4479eae285e8"
+name = "Dev - Checkout UI Extension App"
+handle = "checkout-ui-extension-app-softerra-dev"
+application_url = "https://checkout-ui-extension-app.fly.dev"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = [
+  "https://checkout-ui-extension-app.fly.dev/auth/callback",
+  "https://checkout-ui-extension-app.fly.dev/auth/shopify/callback",
+  "https://checkout-ui-extension-app.fly.dev/api/auth/callback"
+]
+
+[pos]
+embedded = false
